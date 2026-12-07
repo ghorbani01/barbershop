@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE CUT — More Than a Haircut</title>
+<meta name="description" content="Premium grooming. Timeless style. A modern barbershop experience.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+<!--
+  IMAGES
+  Priority local assets (must be served at http://localhost/asset/):
+    header.png  man.png  chair.png  footer.png
+  Unsplash photos are set in the HTML below (search for "images.unsplash.com").
+  To swap any photo, just change its src / object-position.
+-->
+
+<style>
+:root{
+  /* design tokens */
+  --color-background:#ECE7DF;
+  --color-background-light:#F0E8E0;
+  --color-background-alt:#E0D8D0;
+  --color-text-primary:#181810;
+  --color-text-secondary:#77736C;
+  --color-border:#D0C8C0;
+  --color-footer:#181714;
+  --color-footer-text:#E8E4DC;
+  --color-white:#F5F2EC;
+  --card:#F2EEE8;
+
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --script:'Pinyon Script','Snell Roundhand',cursive;
+
+  /* 1 design-pixel. Layout is designed at 1440px and scales down proportionally below that. */
+  --s:min(1px, calc(100vw / 1440));
+
+  --img-header:url("http://localhost/asset/header.png");
+  --img-man:url("http://localhost/asset/man.png");
+  --img-footer:url("http://localhost/asset/footer.png");
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--color-background);
+  color:var(--color-text-primary);
+  font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  min-width:960px;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:1px solid var(--color-text-primary);outline-offset:3px}
+section[id],footer[id]{scroll-margin-top:calc(20*var(--s))}
+
+.page{max-width:1440px;margin:0 auto}
+
+/* ---------- icons ---------- */
+svg.ic{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+svg.ic.solid{fill:currentColor;stroke:none}
+
+/* ---------- shared type ---------- */
+.eyebrow{
+  font:600 calc(9*var(--s))/1 var(--sans);
+  letter-spacing:.28em;text-transform:uppercase;
+  color:var(--color-text-primary);
+}
+.h2{font-family:var(--serif);font-weight:600;letter-spacing:-.005em;color:var(--color-text-primary)}
+.link{
+  display:inline-flex;align-items:center;gap:calc(10*var(--s));
+  font:500 calc(14*var(--s))/1 var(--sans);color:var(--color-text-primary);
+}
+.link svg{width:calc(16*var(--s));height:calc(16*var(--s));stroke-width:1.6;transition:transform .25s ease}
+.link:hover svg{transform:translateX(calc(4*var(--s)))}
+
+/* ---------- 01 HERO ---------- */
+.hero-wrap{background:#E9E5DD}
+.hero{
+  position:relative;width:100%;
+  height:100vh;height:100svh;min-height:620px;overflow:hidden;
+  background:var(--img-header) center/cover no-repeat,#E9E5DD;
+}
+.topbar{
+  position:absolute;left:0;right:0;top:0;z-index:6;
+  padding:calc(18*var(--s)) calc(60*var(--s)) 0;
+}
+.logo{display:flex;flex-direction:column;gap:calc(2*var(--s));width:fit-content}
+.logo svg{width:calc(34*var(--s));height:calc(34*var(--s));stroke-width:1.7}
+.logo b{font:800 calc(23*var(--s))/1 var(--sans);letter-spacing:-.015em}
+.nav{position:absolute;left:calc(362*var(--s));top:calc(28*var(--s));display:flex;gap:calc(38*var(--s))}
+.nav a{
+  font:400 calc(14*var(--s))/1 var(--sans);position:relative;padding-bottom:calc(4*var(--s));
+  transition:opacity .25s ease;
+}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.nav a:hover::after{transform:scaleX(1)}
+.menu-btn{
+  position:absolute;right:calc(63*var(--s));top:calc(36*var(--s));
+  width:calc(46*var(--s));height:calc(36*var(--s));display:flex;align-items:center;justify-content:flex-end;
+}
+.menu-btn span{display:block;width:calc(31*var(--s));height:1px;background:var(--color-text-primary);transition:width .25s ease}
+.menu-btn:hover span{width:calc(40*var(--s))}
+.menu-panel{
+  display:none;position:absolute;right:calc(60*var(--s));top:calc(76*var(--s));z-index:10;
+  background:var(--color-white);padding:calc(18*var(--s)) calc(26*var(--s));border-radius:calc(8*var(--s));
+  flex-direction:column;gap:calc(14*var(--s));min-width:calc(170*var(--s));
+  box-shadow:0 calc(10*var(--s)) calc(30*var(--s)) rgba(24,24,16,.08);
+}
+.menu-panel.open{display:flex}
+.menu-panel a{font:500 calc(14*var(--s))/1 var(--sans)}
+.menu-panel a:hover{color:var(--color-text-secondary)}
+
+.hero-man{
+  position:absolute;right:0;bottom:0;z-index:2;
+  height:97%;width:68%;
+  object-fit:contain;object-position:right bottom;
+}
+.hero-copy{position:absolute;left:calc(64*var(--s));top:56%;transform:translateY(-50%);z-index:4}
+.hero-eyebrow{font:600 calc(11*var(--s))/1 var(--sans);letter-spacing:.6em;text-transform:uppercase}
+.hero h1{
+  margin-top:calc(30*var(--s));
+  font:600 calc(122*var(--s))/.79 var(--serif);letter-spacing:-.012em;
+}
+.hero-desc{margin-top:calc(29*var(--s));font:500 calc(25*var(--s))/calc(33*var(--s)) var(--serif);color:#2a2823}
+.hero-cta{display:flex;align-items:center;margin-top:calc(52*var(--s));height:calc(50*var(--s))}
+.hero-cta i{display:block;width:1px;height:100%;background:var(--color-text-primary);opacity:.7}
+.hero-cta .link{margin-left:calc(17*var(--s));font-size:calc(14*var(--s))}
+
+/* ---------- 02 SERVICES ---------- */
+.services{
+  display:grid;grid-template-columns:calc(417*var(--s)) 1fr;
+  padding:calc(110*var(--s)) calc(60*var(--s)) calc(100*var(--s)) calc(60*var(--s));
+}
+.services .h2{font-size:calc(48*var(--s));line-height:.93;margin-top:calc(14*var(--s))}
+.services .link{margin-top:calc(26*var(--s))}
+.svc-list{display:grid;grid-template-columns:repeat(5,1fr);margin-top:calc(13*var(--s));height:calc(117*var(--s))}
+.svc-list li{
+  border-left:1px solid var(--color-text-primary);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(14*var(--s));
+  transition:transform .3s ease;
+}
+.svc-list li:hover{transform:translateY(calc(-3*var(--s)))}
+.svc-list svg{width:calc(52*var(--s));height:calc(52*var(--s));stroke-width:1.3}
+.svc-list span{font:500 calc(19*var(--s))/1 var(--serif);color:#2a2823}
+
+/* dryer: wind lines + gentle vibration, driven by scroll speed (see "scroll-driven icon effects" script) */
+.dryer .wind{opacity:0}
+.dryer .w{fill:none;stroke-width:1.1;stroke-linecap:round}
+.dryer.on .body{animation:buzz .14s linear infinite}
+@keyframes buzz{0%{transform:translate(0,0)}25%{transform:translate(.16px,-.1px)}50%{transform:translate(-.1px,.14px)}75%{transform:translate(.12px,.08px)}100%{transform:translate(0,0)}}
+
+/* diamond: glint sweep + sparkles loop on their own, independent of scrolling */
+.gem .sp{fill:none;stroke-width:1;transform-box:fill-box;transform-origin:center;opacity:0;transform:scale(0);animation:gemSpark 2.4s ease-in-out infinite}
+.gem .sp2{animation-delay:.8s}
+.gem .sp3{animation-delay:1.6s}
+.gem .shine{opacity:0;animation:gemShine 3s ease-in-out infinite}
+@keyframes gemShine{
+  0%{transform:translateX(0);opacity:0}
+  30%{opacity:1}
+  60%{transform:translateX(42px);opacity:0}
+  100%{transform:translateX(42px);opacity:0}
+}
+@keyframes gemSpark{
+  0%,100%{transform:scale(0) rotate(0deg);opacity:0}
+  50%{transform:scale(1) rotate(45deg);opacity:1}
+}
+
+/* ---------- 03 ABOUT ---------- */
+.about{position:relative;display:grid;grid-template-columns:calc(690*var(--s)) 1fr;margin-top:0}
+.about-img{height:calc(397*var(--s));overflow:hidden;border-radius:0 calc(14*var(--s)) calc(14*var(--s)) 0;background:#c9bfb3}
+.about-img img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:transform .8s ease}
+.about-img:hover img{transform:scale(1.03)}
+.about-copy{padding:calc(44*var(--s)) calc(60*var(--s)) 0 calc(58*var(--s))}
+.about .h2{font-size:calc(52*var(--s));line-height:.96;margin-top:calc(22*var(--s))}
+.about p.desc{margin-top:calc(27*var(--s));font:500 calc(19*var(--s))/calc(30*var(--s)) var(--serif);color:#4a463f;max-width:calc(360*var(--s))}
+.about .link{margin-top:calc(42*var(--s))}
+.script{
+  position:absolute;right:calc(48*var(--s));top:calc(14*var(--s));
+  font:400 calc(46*var(--s))/1.05 var(--script);color:rgba(119,115,108,.38);
+  transform:rotate(-14deg);transform-origin:center;text-align:center;pointer-events:none;user-select:none;
+}
+
+/* ---------- 04 GALLERY (100vh collage, pinned while tile c2 grows) ---------- */
+/* .gallery is the scroll track; .gallery-stick is the 100vh stage that stays pinned inside it;
+   .gallery-spacer is the extra scroll distance during which tile c2 expands over the whole collage. */
+.gallery{display:block}
+.gallery-stick{
+  position:sticky;top:0;
+  min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
+  padding:calc(90*var(--s)) calc(60*var(--s)) calc(60*var(--s));
+}
+.gallery-spacer{height:100vh;height:100svh}
+.look-head{display:flex;justify-content:space-between;align-items:flex-end}
+.look-head .h2{font-size:calc(50*var(--s));line-height:1;margin-top:calc(11*var(--s))}
+.look-head .link{margin-bottom:calc(14*var(--s))}
+.collage{
+  flex:1;min-height:calc(500*var(--s));margin-top:calc(32*var(--s));
+  display:grid;gap:calc(10*var(--s));
+  grid-template-columns:5fr 4fr 3fr;grid-template-rows:1.15fr 1fr;
+}
+.collage .tile{min-height:0;min-width:0}
+.c1{grid-column:1;grid-row:1/3}
+.c2{grid-column:2;grid-row:1}
+.c3{grid-column:2;grid-row:2}
+.c4{grid-column:3;grid-row:1/3}
+.tile{position:relative;overflow:hidden;border-radius:calc(11*var(--s));background:#cdc4b8}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.tile:hover img{transform:scale(1.04)}
+
+/* c2: the visible box (.grow) is stretched by script, from the tile's own size to the full collage rectangle */
+.tile.c2{overflow:visible;background:none;z-index:3}
+.c2 .grow{position:absolute;inset:0;overflow:hidden;border-radius:calc(11*var(--s));background:#cdc4b8;will-change:inset}
+
+/* ---------- before / after ---------- */
+.compare{padding:calc(130*var(--s)) calc(60*var(--s)) 0}
+.ba-row{display:grid;grid-template-columns:962fr 314fr;column-gap:calc(44*var(--s));align-items:center}
+.compare-note .h2{font-size:calc(46*var(--s));line-height:.95;margin-top:calc(16*var(--s))}
+.compare-note p.sub{margin-top:calc(22*var(--s));font:500 calc(17*var(--s))/1.3 var(--serif);color:#4a463f}
+.compare-note .hint{
+  margin-top:calc(26*var(--s));display:flex;align-items:center;gap:calc(10*var(--s));
+  font:500 calc(12.5*var(--s))/1.4 var(--sans);color:var(--color-text-secondary);
+}
+.compare-note .hint svg{width:calc(18*var(--s));height:calc(18*var(--s));flex:none;stroke-width:1.5}
+.ba{
+  --pos:50%;
+  position:relative;overflow:hidden;aspect-ratio:962/316;border-radius:calc(11*var(--s));
+  background:#d6cdc1;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;pointer-events:none;-webkit-user-drag:none}
+.ba .before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-tag{
+  position:absolute;top:calc(16*var(--s));z-index:2;padding:calc(7*var(--s)) calc(13*var(--s));border-radius:999px;
+  background:rgba(245,242,236,.88);font:600 calc(9*var(--s))/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;pointer-events:none;
+}
+.ba-tag.l{left:calc(16*var(--s))}
+.ba-tag.r{right:calc(16*var(--s))}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--pos);width:calc(2*var(--s));min-width:1px;background:var(--color-white);transform:translateX(-50%);pointer-events:none;z-index:2}
+.ba-handle{
+  position:absolute;left:var(--pos);top:50%;transform:translate(-50%,-50%);z-index:3;
+  width:calc(52*var(--s));height:calc(34*var(--s));border-radius:999px;background:var(--color-white);
+  display:flex;align-items:center;justify-content:center;gap:calc(6*var(--s));
+  box-shadow:0 calc(2*var(--s)) calc(10*var(--s)) rgba(24,24,16,.18);
+}
+.ba-handle svg{width:calc(10*var(--s));height:calc(10*var(--s));stroke-width:2}
+.avatar{width:calc(44*var(--s));height:calc(44*var(--s));border-radius:50%;overflow:hidden;background:#3a342d;flex:none}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:68% 14%;transform:scale(2.4);transform-origin:68% 14%}
+.stars{display:inline-flex;gap:calc(3*var(--s));color:var(--color-text-primary)}
+.stars svg{width:calc(13*var(--s));height:calc(13*var(--s))}
+
+/* ---------- 05 TESTIMONIALS ---------- */
+.testimonials{
+  display:grid;grid-template-columns:334fr 299fr 293fr 310fr;column-gap:calc(27*var(--s));
+  padding:0 calc(60*var(--s));margin-top:calc(140*var(--s));
+}
+.testimonials .lead{padding-top:calc(12*var(--s))}
+.testimonials .h2{font-size:calc(45*var(--s));line-height:.92;margin-top:calc(16*var(--s))}
+.arrows{display:flex;gap:calc(14*var(--s));margin-top:calc(40*var(--s))}
+.arrows button{
+  width:calc(37*var(--s));height:calc(37*var(--s));border-radius:50%;border:1px solid var(--color-text-primary);
+  display:flex;align-items:center;justify-content:center;transition:background .25s ease,color .25s ease;
+}
+.arrows button:hover{background:var(--color-text-primary);color:var(--color-white)}
+.arrows svg{width:calc(15*var(--s));height:calc(15*var(--s));stroke-width:1.6}
+.arrows .prev svg{transform:scaleX(-1)}
+.t-viewport{grid-column:2/5;overflow:hidden}
+.t-track{display:flex;gap:calc(27*var(--s))}
+.t-card{
+  flex:0 0 calc((100% - 54*var(--s)) / 3);
+  height:calc(223*var(--s));background:var(--card);border-radius:calc(11*var(--s));
+  padding:calc(25*var(--s)) calc(28*var(--s));display:flex;flex-direction:column;
+  transition:opacity .65s ease;
+}
+.t-card.is-enter,.t-card.is-exit{opacity:0}
+.t-card p{margin-top:calc(14*var(--s));font:500 calc(19*var(--s))/calc(25*var(--s)) var(--serif);color:#3b3731}
+.t-foot{margin-top:auto;display:flex;align-items:center;gap:calc(14*var(--s));min-height:calc(14*var(--s))}
+.t-foot b{font:700 calc(11.5*var(--s))/1 var(--sans)}
+
+/* ---------- 06 PRICING ---------- */
+.pricing{
+  display:grid;grid-template-columns:426fr 492fr 462fr;
+  padding-left:calc(60*var(--s));margin-top:calc(110*var(--s));height:calc(310*var(--s));
+}
+.pricing .lead{padding-top:calc(56*var(--s))}
+.pricing .h2{font-size:calc(44*var(--s));line-height:.93;margin-top:calc(19*var(--s))}
+.pricing p.sub{margin-top:calc(22*var(--s));font:500 calc(18*var(--s))/1 var(--serif);color:#4a463f}
+.pricing .link{margin-top:calc(26*var(--s))}
+.price-list{padding-top:calc(57*var(--s))}
+.price-list li{
+  display:flex;justify-content:space-between;align-items:center;height:calc(43*var(--s));
+  border-bottom:1px solid var(--color-border);
+}
+.price-list .n{font:500 calc(19*var(--s))/1 var(--serif);color:#2a2823}
+.price-list .p{font:600 calc(12.5*var(--s))/1 var(--sans)}
+.chair{position:relative;margin-left:calc(34*var(--s));overflow:hidden;height:calc(305*var(--s));align-self:end;margin-bottom:calc(5*var(--s))}
+.chair .disc{position:absolute;left:calc(5*var(--s));top:calc(30*var(--s));width:calc(380*var(--s));height:calc(380*var(--s));border-radius:50%;background:var(--color-background-alt)}
+.chair img{
+  /* right:calc(-12*var(--s)); */
+  position:absolute;bottom:0;width:100%;height:100%;
+  object-fit:contain;object-position:right bottom;mix-blend-mode:multiply;
+}
+
+/* ---------- 07 WHY CHOOSE US ---------- */
+.why{
+  display:grid;grid-template-columns:312fr 1020fr;
+  padding:calc(100*var(--s)) calc(48*var(--s)) calc(110*var(--s)) calc(60*var(--s));align-items:center;
+}
+.why .h2{font-size:calc(42*var(--s));line-height:.88;margin-top:calc(14*var(--s))}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);height:calc(118*var(--s))}
+.feat li{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(10*var(--s));text-align:center;
+  border-left:1px solid var(--color-text-primary);
+}
+.feat li:first-child{border-left:0}
+.feat svg{width:calc(34*var(--s));height:calc(34*var(--s));stroke-width:1.1}
+.feat span{font:500 calc(17*var(--s))/1.12 var(--serif);color:#2a2823}
+
+/* ---------- 07b LOCATION ---------- */
+.location{
+  display:grid;grid-template-columns:420fr 840fr;column-gap:calc(60*var(--s));align-items:stretch;
+  padding:0 calc(60*var(--s)) calc(120*var(--s));
+}
+.loc-copy{display:flex;flex-direction:column;justify-content:center}
+.location .h2{font-size:calc(44*var(--s));line-height:.93;margin-top:calc(19*var(--s))}
+.loc-lines{margin-top:calc(26*var(--s));display:flex;flex-direction:column;gap:calc(7*var(--s))}
+.loc-lines li{font:500 calc(19*var(--s))/calc(26*var(--s)) var(--serif);color:#4a463f}
+.hours{margin-top:calc(38*var(--s))}
+.hours-list{margin-top:calc(14*var(--s))}
+.hours-list li{
+  display:flex;justify-content:space-between;align-items:center;height:calc(43*var(--s));
+  border-bottom:1px solid var(--color-border);
+}
+.hours-list .n{font:500 calc(19*var(--s))/1 var(--serif);color:#2a2823}
+.hours-list .p{font:600 calc(12.5*var(--s))/1 var(--sans)}
+.map{
+  position:relative;overflow:hidden;height:calc(430*var(--s));border-radius:calc(11*var(--s));background:#cdc4b8;
+}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;filter:grayscale(.3) sepia(.12) contrast(.96)}
+
+/* ---------- 08 FOOTER ---------- */
+.foot-wrap{background:var(--color-footer)}
+footer{
+  position:relative;max-width:1440px;margin:0 auto;color:var(--color-footer-text);
+  height:calc(278*var(--s));padding:calc(54*var(--s)) calc(60*var(--s)) 0;
+  background:var(--img-footer) center/cover no-repeat,var(--color-footer);
+  overflow:hidden;
+}
+.foot-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;height:calc(100*var(--s))}
+.foot-logo{display:flex;flex-direction:column;gap:calc(2*var(--s));width:fit-content;color:#fff}
+.foot-logo svg{width:calc(48*var(--s));height:calc(48*var(--s));stroke-width:1.8}
+.foot-logo b{font:800 calc(32*var(--s))/1 var(--sans);letter-spacing:-.015em}
+.foot-nav{display:flex;gap:calc(37*var(--s));padding-top:calc(24*var(--s))}
+.foot-nav a{font:400 calc(13*var(--s))/1 var(--sans);opacity:.9;transition:opacity .25s ease}
+.foot-nav a:hover{opacity:.55}
+.social{display:flex;gap:calc(24*var(--s));justify-content:flex-end;padding-top:calc(23*var(--s))}
+.social a{color:#fff;transition:opacity .25s ease}
+.social a:hover{opacity:.55}
+.social svg{width:calc(28*var(--s));height:calc(28*var(--s));stroke-width:1.7}
+.foot-line{height:1px;background:rgba(232,228,220,.16);margin-top:calc(24*var(--s))}
+.copy{text-align:center;margin-top:calc(29*var(--s));font:400 calc(11.5*var(--s))/calc(20*var(--s)) var(--sans);color:rgba(232,228,220,.62)}
+
+@media (min-width:1024px){.menu-btn,.menu-panel{display:none!important}}
+@media (max-width:1023px){.nav{display:none}}
+
+@media (prefers-reduced-motion:reduce){
+  .dryer .body{animation:none!important}
+  .gem .sp,.gem .shine{animation:none!important}
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+
+/* =====================================================================
+   RESPONSIVE: PHONES & SMALL TABLETS (max-width 959px)
+   Everything in this block applies only below 960px. Desktop is untouched.
+   Here 1 design-pixel = 1 real pixel, and sizes are set explicitly for small screens.
+   Hero and gallery keep their 100vh/100svh behaviour.
+   ===================================================================== */
+@media (max-width:959px){
+  :root{--s:1px;--pad:clamp(20px,5.6vw,48px)}
+  html{-webkit-tap-highlight-color:transparent}
+  body{min-width:0;overflow-x:hidden;overflow-x:clip}   /* clip keeps position:sticky working on iOS */
+
+  .eyebrow{font-size:10.5px;letter-spacing:.26em}
+  .link{font-size:15px}
+
+  /* ---------- 01 HERO (100svh) ---------- */
+  .hero{min-height:580px}
+  .topbar{padding:20px var(--pad) 0}
+  .logo svg{width:30px;height:30px}
+  .logo b{font-size:21px}
+  .menu-btn{right:var(--pad);top:22px;width:48px;height:44px}
+  /* hamburger icon: middle line = the span, top and bottom lines = its pseudo-elements */
+  .menu-btn span{position:relative;width:26px;height:1.5px;border-radius:2px}
+  .menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:100%;height:1.5px;border-radius:2px;background:var(--color-text-primary)}
+  .menu-btn span::before{top:-8px}
+  .menu-btn span::after{top:8px}
+  .menu-btn:hover span{width:26px}
+  .menu-panel{right:var(--pad);top:70px;padding:10px 26px;gap:0;min-width:190px;border-radius:10px}
+  .menu-panel a{font-size:16px;padding:12px 0}
+  /* hero stays 100svh; copy on top, photo fills whatever space is left below it (no overlap on any screen height) */
+  .hero{display:flex;flex-direction:column}
+  .hero-copy{order:-1;position:relative;left:auto;right:auto;top:auto;transform:none;flex:none;padding:clamp(96px,15svh,150px) var(--pad) 0}
+  .hero-man{position:relative;right:auto;bottom:auto;flex:1 1 0;min-height:0;width:100%;height:auto;object-fit:contain;object-position:60% bottom}
+  .hero-eyebrow{font-size:11px;letter-spacing:.42em}
+  .hero h1{margin-top:20px;font-size:clamp(54px,15.5vw,120px);line-height:.82}
+  .hero-desc{margin-top:18px;font-size:clamp(17px,4.6vw,25px);line-height:1.3}
+  .hero-cta{margin-top:30px;height:46px}
+  .hero-cta .link{margin-left:16px}
+
+  /* ---------- 02 SERVICES ---------- */
+  .services{grid-template-columns:1fr;padding:72px var(--pad) 64px}
+  .services .h2{font-size:clamp(36px,10.4vw,52px);margin-top:16px}
+  .services .link{margin-top:22px}
+  .svc-list{display:flex;flex-wrap:wrap;justify-content:center;height:auto;margin-top:40px}
+  .svc-list li{flex:0 0 33.333%;height:112px;gap:12px}
+  .svc-list li:nth-child(1),.svc-list li:nth-child(4){border-left:0}
+  .svc-list li:nth-child(n+4){margin-top:20px}
+  .svc-list svg{width:44px;height:44px}
+  .svc-list span{font-size:17px}
+
+  /* ---------- 03 ABOUT ---------- */
+  .about{--about-h:clamp(250px,72vw,440px);grid-template-columns:1fr}
+  .about-img{height:var(--about-h);width:calc(100% - var(--pad))}
+  .about-copy{padding:34px var(--pad) 0}
+  .about .h2{font-size:clamp(36px,10.4vw,52px);margin-top:18px}
+  .about p.desc{margin-top:20px;font-size:clamp(18px,4.8vw,21px);line-height:1.5;max-width:440px}
+  .about .link{margin-top:30px}
+  .script{right:var(--pad);top:auto;bottom:0;font-size:clamp(32px,8.6vw,50px)}
+
+  /* ---------- 04 GALLERY: the horizontal collage becomes a vertical one ---------- */
+  .gallery-stick{padding:68px var(--pad) 28px}
+  .look-head .h2{font-size:clamp(34px,10vw,50px);margin-top:10px}
+  .look-head .link{margin-bottom:6px}
+  .collage{margin-top:22px;min-height:380px;gap:8px;grid-template-columns:1fr 1fr;grid-template-rows:1.3fr 1fr .85fr}
+  .c1{grid-column:1;grid-row:1/3}
+  .c2{grid-column:2;grid-row:1}
+  .c3{grid-column:2;grid-row:2}
+  .c4{grid-column:1/3;grid-row:3}
+  .tile{border-radius:10px}
+  .c2 .grow{border-radius:10px}
+
+  /* ---------- BEFORE / AFTER ---------- */
+  .compare{padding:84px var(--pad) 0}
+  .ba-row{grid-template-columns:1fr;row-gap:28px}
+  .compare-note{order:-1}
+  .compare-note .h2{font-size:clamp(34px,9.6vw,46px);margin-top:14px}
+  .compare-note p.sub{margin-top:14px;font-size:19px}
+  .compare-note .hint{margin-top:14px;font-size:13px}
+  .ba{aspect-ratio:1/1.08}
+  .ba-tag{top:12px;padding:7px 12px;font-size:10px}
+  .ba-tag.l{left:12px}
+  .ba-tag.r{right:12px}
+  .ba-handle{width:58px;height:38px}
+
+  /* ---------- 05 TESTIMONIALS (one card at a time, swipe or arrows) ---------- */
+  .testimonials{grid-template-columns:1fr;column-gap:0;padding:0 var(--pad);margin-top:84px}
+  .testimonials .lead{padding-top:0;display:grid;grid-template-columns:1fr auto;align-items:end}
+  .testimonials .lead .eyebrow{grid-column:1}
+  .testimonials .h2{grid-column:1;grid-row:2;font-size:clamp(34px,9.6vw,45px)}
+  .arrows{grid-column:2;grid-row:1/3;margin-top:0;gap:12px}
+  .arrows button{width:44px;height:44px}
+  .t-viewport{grid-column:1;margin-top:26px}
+  .t-track{gap:16px}
+  .t-card{flex:0 0 100%;height:244px;padding:24px}
+  .t-card p{font-size:19px;line-height:1.3}
+
+  /* ---------- 06 PRICING ---------- */
+  .pricing{grid-template-columns:1fr;padding:0 var(--pad);margin-top:84px;height:auto}
+  .pricing .lead{padding-top:0}
+  .pricing .h2{font-size:clamp(34px,9.6vw,44px)}
+  .pricing p.sub{margin-top:16px;font-size:19px}
+  .pricing .link{margin-top:22px}
+  .price-list{padding-top:26px}
+  .price-list li{height:54px}
+  .price-list .n{font-size:20px}
+  .price-list .p{font-size:14px}
+  .chair{margin:26px 0 0;height:clamp(250px,72vw,360px);align-self:auto}
+  .chair .disc{left:50%;top:26px;width:clamp(280px,82vw,390px);height:clamp(280px,82vw,390px);transform:translateX(-50%)}
+  .chair img{right:0;object-position:center bottom}
+
+  /* ---------- 07 WHY CHOOSE US ---------- */
+  .why{grid-template-columns:1fr;row-gap:30px;padding:84px var(--pad) 72px;align-items:start}
+  .why .h2{font-size:clamp(34px,9.6vw,42px);line-height:.92}
+  .feat{grid-template-columns:1fr 1fr;height:auto}
+  .feat li{height:clamp(116px,32vw,150px);gap:12px}
+  .feat li:nth-child(odd){border-left:0}
+  .feat li:nth-child(n+3){border-top:1px solid var(--color-border)}
+  .feat svg{width:36px;height:36px}
+  .feat span{font-size:18px}
+
+  /* ---------- 07b LOCATION ---------- */
+  .location{grid-template-columns:1fr;row-gap:36px;padding:0 var(--pad) 76px}
+  .loc-copy{justify-content:flex-start}
+  .location .h2{font-size:clamp(34px,9.6vw,44px)}
+  .loc-lines li{font-size:19px}
+  .hours{margin-top:30px}
+  .hours-list li{height:50px}
+  .map{height:clamp(300px,86vw,440px)}
+
+  /* ---------- 08 FOOTER ---------- */
+  footer{height:auto;padding:52px var(--pad) 30px}
+  .foot-row{display:flex;flex-direction:column;align-items:center;gap:26px;height:auto}
+  .foot-logo{align-items:center}
+  .foot-logo svg{width:44px;height:44px}
+  .foot-logo b{font-size:30px}
+  .foot-nav{padding-top:0;gap:12px 28px;flex-wrap:wrap;justify-content:center}
+  .foot-nav a{font-size:14px;padding:6px 0}
+  .social{padding-top:0;justify-content:center;gap:28px}
+  .social a{padding:6px}
+  .social svg{width:28px;height:28px}
+  .foot-line{margin-top:34px}
+  .copy{margin-top:22px;font-size:12px}
+}
+
+/* phones held sideways (very short screens): copy left, photo right, hero still fills the screen */
+@media (max-width:959px) and (max-height:520px) and (orientation:landscape){
+  .hero{flex-direction:row;align-items:stretch;min-height:340px}
+  .hero-copy{order:0;flex:1 1 56%;padding-top:96px}
+  .hero-eyebrow{font-size:10px}
+  .hero h1{margin-top:12px;font-size:clamp(38px,11svh,64px)}
+  .hero-desc{margin-top:12px;font-size:16px}
+  .hero-cta{margin-top:18px;height:42px}
+  .hero-man{order:1;flex:0 1 40%;width:auto;height:100%;object-position:right bottom}
+}
+
+/* small tablets / large phones in landscape (640 – 959px): use the extra width */
+@media (min-width:640px) and (max-width:959px){
+  .svc-list li{flex-basis:20%}
+  .svc-list li:nth-child(4){border-left:1px solid var(--color-text-primary)}
+  .svc-list li:nth-child(n+4){margin-top:0}
+  .ba{aspect-ratio:16/9}
+  .t-card{flex-basis:calc((100% - 16px)/2)}
+  .feat{grid-template-columns:repeat(4,1fr)}
+  .feat li:nth-child(odd){border-left:1px solid var(--color-text-primary)}
+  .feat li:first-child{border-left:0}
+  .feat li:nth-child(n+3){border-top:0}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ ICON SPRITE ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-scissors" viewBox="0 0 32 32"><circle cx="9" cy="25" r="4"/><circle cx="23" cy="25" r="4"/><path d="M11.6 21.6L23.4 3M20.4 21.6L8.6 3"/></symbol>
+    <symbol id="i-shears" viewBox="0 0 48 48"><circle cx="13.5" cy="38.5" r="5.5"/><circle cx="34.5" cy="38.5" r="5.5"/><path d="M35 4.5L23 22.5l4.2 3.2zM13 4.5l12 18-4.2 3.2z"/><path d="M17.3 34.2L22 27M30.7 34.2L26 27"/><circle cx="24" cy="24.3" r="1.1"/></symbol>
+    <symbol id="i-clipper" viewBox="0 0 48 48"><rect x="14.5" y="4" width="19" height="11" rx="2"/><path d="M18 4v5.5M22 4v5.5M26 4v5.5M30 4v5.5M14.5 9.5h19"/><path d="M17 15v21a5 5 0 0 0 5 5h4a5 5 0 0 0 5-5V15"/><circle cx="24" cy="24" r="2.6"/><path d="M24 31v5"/><path d="M38 9l4-2M39 14h5M38 19l4 2"/></symbol>
+    <symbol id="i-razor" viewBox="0 0 48 48"><g transform="rotate(-20 24 32)"><path d="M6.75 30H24v7.5H6.75a3.75 3.75 0 0 1 0-7.5z"/><path d="M24 30h20.5q2 0 2 2.2v.6q0 4.7-5.5 4.7H24z"/><circle cx="12" cy="33.75" r="1"/><path d="M24 30v7.5"/></g><circle cx="11" cy="15" r="3.6"/><circle cx="19" cy="10.5" r="2.6"/><circle cx="25.5" cy="17" r="2"/><circle cx="6.5" cy="22" r="2"/></symbol>
+    <symbol id="i-dryer" viewBox="0 0 48 48"><g transform="rotate(-12 24 24)"><path d="M10 14l7 2.5v9L10 28z"/><path d="M17 12.5h15a8.5 8.5 0 0 1 0 17H17z"/><path d="M26 29.5l-2 11a2.2 2.2 0 0 0 2.2 2.6h3a2.2 2.2 0 0 0 2.2-2.4L30 29.5"/><path d="M24 17.5h8M24 21h8M24 24.5h8"/></g><path d="M2 18h3M1 23h4M2 28h3"/></symbol>
+    <symbol id="i-comb" viewBox="0 0 48 48"><g transform="rotate(-22 24 25)"><rect x="3.5" y="14" width="41" height="9.5" rx="3"/><path d="M7 23.5v9.5M10.5 23.5v9.5M14 23.5v9.5M17.5 23.5v9.5M21 23.5v9.5M24.5 23.5v9.5M28 23.5v9.5M31.5 23.5v9.5M35 23.5v9.5M38.5 23.5v9.5M42 23.5v9.5"/><path d="M8 18.7h32"/></g></symbol>
+    <symbol id="i-drag" viewBox="0 0 24 24"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></symbol>
+    <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M11 3L8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3v11.5a4.5 4.5 0 1 1-4.5-4.5"/><path d="M14 3c.3 2.6 2 4.5 5 4.8"/></symbol>
+    <symbol id="i-pinterest" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M10.6 20l1.6-7.6M12.2 12.4c-1.7 0-2.7-1.2-2.7-2.7 0-1.8 1.4-3.2 3.3-3.2 2 0 3.2 1.3 3.2 3 0 2-1.1 3.8-2.9 3.8-.9 0-1.5-.5-1.7-1.1"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ 01 HEADER + HERO ============ -->
+<div class="hero-wrap">
+  <header class="hero" id="top">
+    <div class="topbar">
+      <a class="logo" href="#top" aria-label="THE CUT — home">
+        <svg class="ic" aria-hidden="true"><use href="#i-scissors"/></svg>
+        <b>THE CUT</b>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#about">About</a>
+        <a href="#prices">Prices</a>
+        
+        
+        
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menuPanel"><span></span></button>
+      <div class="menu-panel" id="menuPanel">
+        <a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a>
+        <a href="#prices">Prices</a>
+      </div>
+    </div>
+
+    <img class="hero-man" src="asset/man.webp" alt="Stylish man with curly hair, groomed beard and black sunglasses, wearing a black polo shirt" onerror="this.style.display='none'">
+
+    <div class="hero-copy">
+      <p class="hero-eyebrow">More than a haircut</p>
+      <h1>Elevate<br>Your Style</h1>
+      <p class="hero-desc">Premium grooming. Timeless style.<br>A modern barbershop experience.</p>
+      <div class="hero-cta">
+        <i></i>
+        <a class="link" href="#services">Explore Services <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </header>
+</div>
+
+<main class="page">
+
+  <!-- ============ 02 SERVICES ============ -->
+  <section class="services" id="services" aria-labelledby="svc-title">
+    <div>
+      <p class="eyebrow">Our Services</p>
+      <h2 class="h2" id="svc-title">Expert Care<br>for Every Style</h2>
+      <a class="link" href="#services">View All Services <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <ul class="svc-list">
+      <li><svg class="ic shears" id="shears" viewBox="0 0 48 48" aria-hidden="true"><g id="shA"><circle cx="13.5" cy="38.5" r="5.5"/><path d="M35 4.5L23 22.5l4.2 3.2z"/><path d="M17.3 34.2L22 27"/></g><g id="shB"><circle cx="34.5" cy="38.5" r="5.5"/><path d="M13 4.5l12 18-4.2 3.2z"/><path d="M30.7 34.2L26 27"/></g><circle cx="24" cy="24.3" r="1.1"/></svg><span>Haircut</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-clipper"/></svg><span>Beard Trim</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-razor"/></svg><span>Shave</span></li>
+      <li><svg class="ic dryer" id="dryer" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="windFade" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="-36" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".12" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="windMask" maskUnits="userSpaceOnUse" x="-42" y="6" width="52" height="36"><rect x="-42" y="6" width="52" height="36" fill="url(#windFade)"/></mask></defs><g class="wind" mask="url(#windMask)"><path class="w w1" pathLength="100" stroke-dasharray="20 30" d="M6.5 19C2 18-2 20.5-7 19.5S-14 20-19 21.5S-26 22.5-32 21.5"/><path class="w w2" pathLength="100" stroke-dasharray="26 24" d="M6 24.5C1 25.5-3 23.5-8 24.5S-15 25.5-21 24S-29 23.5-35 24.5"/><path class="w w3" pathLength="100" stroke-dasharray="16 34" d="M6.5 30C2 29-2 31-6 30.5S-12 31-17 32.5S-24 33-30 32"/><path class="w w4" pathLength="100" stroke-dasharray="14 36" d="M5 22C0 21.5-4 23-9 22S-16 22.5-22 23S-28 22.5-33 23"/></g><g class="body"><g transform="rotate(-12 24 24)"><path d="M10 14l7 2.5v9L10 28z"/><path d="M17 12.5h15a8.5 8.5 0 0 1 0 17H17z"/><path d="M26 29.5l-2 11a2.2 2.2 0 0 0 2.2 2.6h3a2.2 2.2 0 0 0 2.2-2.4L30 29.5"/><path d="M24 17.5h8M24 21h8M24 24.5h8"/></g></g></svg><span>Hair Styling</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-comb"/></svg><span>Beard Styling</span></li>
+    </ul>
+  </section>
+
+  <!-- ============ 03 ABOUT ============ -->
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="about-img">
+      <img src="asset/barber.avif" alt="A tattooed barber in a black shirt giving a client a haircut" onerror="this.style.display='none'">
+    </div>
+    <div class="about-copy">
+      <p class="eyebrow">About The Cut</p>
+      <h2 class="h2" id="about-title">Crafted by<br>Professionals</h2>
+      <p class="desc">With years of experience and a passion for style, our barbers are here to bring out the best version of you.</p>
+      <a class="link" href="#about">Meet Our Barber <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <p class="script" aria-hidden="true">Tradition<br>Meets Style</p>
+  </section>
+
+  <!-- ============ 04 GALLERY ============ -->
+  <section class="gallery" id="gallery" aria-labelledby="look-title">
+   <div class="gallery-stick" id="galleryStick">
+    <div class="look-head">
+      <div>
+        <p class="eyebrow">Our Work</p>
+        <h2 class="h2" id="look-title">Lookbook</h2>
+      </div>
+      <a class="link" href="#gallery">View Gallery <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="collage" id="collage">
+      <div class="tile c1"><img src="asset/man2.avif" alt="Side profile of a man with a textured curly haircut and fade" style="object-position:50% 30%" onerror="this.style.display='none'"></div>
+      <div class="tile c2" id="tileC2"><div class="grow" id="c2Grow"><img src="asset/man.webp" alt="Man with styled hair, beard and sunglasses" style="object-position:70% 12%;transform-origin:70% 12%" onerror="this.style.display='none'"></div></div>
+      <div class="tile c3"><img src="asset/man3.avif" alt="Barber working on a clean fade haircut" style="object-position:82% 82%" onerror="this.style.display='none'"></div>
+      <div class="tile c4"><img src="asset/barber.avif" alt="Client with a styled haircut and groomed beard" style="object-position:50% 28%" onerror="this.style.display='none'"></div>
+    </div>
+   </div>
+   <div class="gallery-spacer" id="gallerySpacer"></div>
+  </section>
+
+  <!-- ============ BEFORE / AFTER ============ -->
+  <section class="compare" aria-labelledby="ba-title">
+    <div class="ba-row">
+      <div class="ba" id="ba" aria-label="Before and after hairstyle comparison">
+        <!-- AFTER photo (right side). Swap src to change it. -->
+        <img src="asset/after.jpg" alt="After: styled haircut" style="object-position:50% 25%" onerror="this.style.display='none'">
+        <!-- BEFORE photo (left side). Swap src to change it. -->
+        <div class="before"><img src="asset/before.webp" alt="Before: haircut before styling" style="object-position:50% 25%" onerror="this.style.display='none'"></div>
+        <span class="ba-tag l">Before</span>
+        <span class="ba-tag r">After</span>
+        <div class="ba-line"></div>
+        <div class="ba-handle" id="baHandle" role="slider" tabindex="0" aria-label="Drag to compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <svg class="ic" aria-hidden="true"><use href="#i-chev-l"/></svg>
+          <svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg>
+        </div>
+      </div>
+      <div class="compare-note">
+        <p class="eyebrow">Before &amp; After</p>
+        <h2 class="h2" id="ba-title">See the<br>Difference</h2>
+        <p class="sub">A simple cut. A major difference.</p>
+        <p class="hint"><svg class="ic" aria-hidden="true"><use href="#i-drag"/></svg><span>Drag the slider and compare for yourself.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 TESTIMONIALS ============ -->
+  <section class="testimonials" id="reviews" aria-labelledby="rev-title">
+    <div class="lead">
+      <p class="eyebrow">Testimonials</p>
+      <h2 class="h2" id="rev-title">What Our<br>Clients Say</h2>
+      <div class="arrows">
+        <button class="prev" id="tPrev" aria-label="Previous testimonial"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button class="next" id="tNext" aria-label="Next testimonial"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="t-viewport"><div class="t-track" id="tTrack" aria-live="polite"></div></div>
+  </section>
+
+  <!-- ============ 06 PRICING ============ -->
+  <section class="pricing" id="prices" aria-labelledby="price-title">
+    <div class="lead">
+      <p class="eyebrow">Pricing</p>
+      <h2 class="h2" id="price-title">Transparent<br>Pricing</h2>
+      <p class="sub">Premium services. Fair prices.</p>
+      <a class="link" href="#prices">View Full Price List <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <ul class="price-list">
+      <li><span class="n">Haircut</span><span class="p">$35</span></li>
+      <li><span class="n">Beard Trim</span><span class="p">$25</span></li>
+      <li><span class="n">Shave</span><span class="p">$30</span></li>
+      <li><span class="n">Hair Styling</span><span class="p">$30</span></li>
+      <li><span class="n">Beard Styling</span><span class="p">$25</span></li>
+    </ul>
+    <div class="chair">
+      <div class="disc"></div>
+      <img src="asset/chair.webp" alt="Black leather barber chair with chrome armrests" onerror="this.style.display='none'">
+    </div>
+  </section>
+
+  <!-- ============ 07 WHY CHOOSE US ============ -->
+  <section class="why" id="faq" aria-labelledby="why-title">
+    <div>
+      <p class="eyebrow">Why Choose Us</p>
+      <h2 class="h2" id="why-title">The Cut<br>Experience</h2>
+    </div>
+    <ul class="feat">
+      <li><svg class="ic gem" id="gem" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="gemClip"><path d="M6 3h12l4 6-10 13L2 9z"/></clipPath><linearGradient id="gemShine" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M11 3L8 9l4 13 4-13-3-6"/><path d="M2 9h20"/><g clip-path="url(#gemClip)"><g class="shine"><rect x="-8" y="-2" width="5" height="30" fill="url(#gemShine)" stroke="none" transform="skewX(-20)"/></g></g><g transform="translate(4 3.2)"><path class="sp sp1" d="M0-2.2V2.2M-2.2 0H2.2"/></g><g transform="translate(20.6 4.4)"><path class="sp sp2" d="M0-2.2V2.2M-2.2 0H2.2"/></g><g transform="translate(14.5 12.4)"><path class="sp sp3" d="M0-1.7V1.7M-1.7 0H1.7"/></g></svg><span>Premium<br>Quality</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span>Expert Barbers</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><span>Relaxing<br>Atmosphere</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg><span>Attention to<br>Detail</span></li>
+    </ul>
+  </section>
+
+  <!-- ============ 07b LOCATION ============ -->
+  <section class="location" id="location" aria-labelledby="loc-title">
+    <div class="loc-copy">
+      <p class="eyebrow">Visit Us</p>
+      <h2 class="h2" id="loc-title">Our<br>Location</h2>
+      <ul class="loc-lines">
+        <li>Champ de Mars, 5 Avenue Anatole France</li>
+        <li>75007 Paris, France</li>
+        <li>+33 1 23 45 67 89</li>
+      </ul>
+      <div class="hours">
+        <p class="eyebrow">Opening Hours</p>
+        <ul class="hours-list">
+          <li><span class="n">Monday – Friday</span><span class="p">9:00 – 20:00</span></li>
+          <li><span class="n">Saturday</span><span class="p">10:00 – 18:00</span></li>
+          <li><span class="n">Sunday</span><span class="p">Closed</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="map">
+      <iframe title="Map: Eiffel Tower, Paris" src="https://maps.google.com/maps?q=Eiffel%20Tower%2C%20Paris&amp;hl=en&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+  </section>
+</main>
+
+<!-- ============ 08 FOOTER ============ -->
+<div class="foot-wrap">
+  <footer id="contact">
+    <div class="foot-row">
+      <a class="foot-logo" href="#top" aria-label="THE CUT — back to top">
+        <svg class="ic" aria-hidden="true"><use href="#i-scissors"/></svg>
+        <b>THE CUT</b>
+      </a>
+      <nav class="foot-nav" aria-label="Footer navigation">
+        <a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a>
+        <a href="#prices">Prices</a>
+      </nav>
+      <div class="social">
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic"><use href="#i-insta"/></svg></a>
+        <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok"><svg class="ic"><use href="#i-tiktok"/></svg></a>
+        <a href="https://www.pinterest.com/" target="_blank" rel="noopener" aria-label="Pinterest"><svg class="ic"><use href="#i-pinterest"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-line"></div>
+    <p class="copy">© 2025 The Cut. All rights reserved.</p>
+  </footer>
+</div>
+
+<script>
+/* ---------- mobile / menu button ---------- */
+(function(){
+  var btn=document.getElementById('menuBtn'), panel=document.getElementById('menuPanel');
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    var open=panel.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open);
+  });
+  document.addEventListener('click',function(e){
+    if(!panel.contains(e.target)){panel.classList.remove('open');btn.setAttribute('aria-expanded','false');}
+  });
+  panel.addEventListener('click',function(){panel.classList.remove('open');btn.setAttribute('aria-expanded','false');});
+})();
+
+/* ---------- before / after slider ---------- */
+(function(){
+  var ba=document.getElementById('ba'), handle=document.getElementById('baHandle'), dragging=false;
+  function setPos(p){
+    p=Math.max(0,Math.min(100,p));
+    ba.style.setProperty('--pos',p+'%');
+    handle.setAttribute('aria-valuenow',Math.round(p));
+  }
+  function fromEvent(e){
+    var r=ba.getBoundingClientRect();
+    setPos((e.clientX-r.left)/r.width*100);
+  }
+  ba.addEventListener('pointerdown',function(e){dragging=true;ba.setPointerCapture(e.pointerId);fromEvent(e);});
+  ba.addEventListener('pointermove',function(e){if(dragging)fromEvent(e);});
+  ['pointerup','pointercancel'].forEach(function(t){ba.addEventListener(t,function(){dragging=false;});});
+  handle.addEventListener('keydown',function(e){
+    var cur=parseFloat(handle.getAttribute('aria-valuenow'))||50;
+    if(e.key==='ArrowLeft'){setPos(cur-4);e.preventDefault();}
+    if(e.key==='ArrowRight'){setPos(cur+4);e.preventDefault();}
+    if(e.key==='Home'){setPos(0);e.preventDefault();}
+    if(e.key==='End'){setPos(100);e.preventDefault();}
+  });
+})();
+
+/* ---------- testimonials carousel: one card slides in, one slides out ---------- */
+(function(){
+  var data=[
+    {t:"The best barbershop in town. Amazing atmosphere and incredible service!",name:"Daniel Kim",stars:false},
+    {t:"Professional, stylish and super friendly. Highly recommended!",stars:true},
+    {t:"Finally found a place that truly understands style.",stars:true},
+    {t:"Clean fade, great conversation and no waiting around. My new regular spot.",name:"Marco Silva",stars:true},
+    {t:"They take their time, and the attention to detail really shows.",name:"Adrian Cole",stars:true},
+    {t:"The most relaxing shave I have ever had. Precise and unhurried.",name:"Leo Martin",stars:true}
+  ];
+  var n=data.length, track=document.getElementById('tTrack'), start=0, busy=false;
+  var star='<svg class="ic solid"><use href="#i-star"/></svg>';
+  var DUR=650, reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function html(d){
+    return '<div class="avatar"><img src="asset/man.webp" alt="" onerror="this.style.display=\'none\'"></div>'+
+      '<p>\u201C'+d.t+'\u201D</p>'+
+      '<div class="t-foot">'+(d.name?'<b>'+d.name+'</b>':'')+
+      (d.stars?'<span class="stars" aria-label="5 out of 5 stars">'+star+star+star+star+star+'</span>':'')+'</div>';
+  }
+  function make(i){
+    var el=document.createElement('article'); el.className='t-card';
+    el.innerHTML=html(data[((i%n)+n)%n]); return el;
+  }
+  for(var k=0;k<3;k++) track.appendChild(make(k));
+  function step(){return track.children[1].offsetLeft-track.children[0].offsetLeft;}
+  function finish(exit,dir){
+    if(exit&&exit.parentNode) exit.parentNode.removeChild(exit);
+    track.style.transition='none'; track.style.transform='';
+    start=((start+dir)%n+n)%n; busy=false;
+  }
+  function go(dir){
+    if(busy) return; busy=true;
+    var enter, exit, s;
+    if(dir>0){
+      enter=make(start+3); enter.classList.add('is-enter'); track.appendChild(enter);
+      exit=track.children[0]; s=step();
+      void track.offsetWidth;
+      track.style.transition=reduce?'none':'transform '+DUR+'ms cubic-bezier(.65,0,.35,1)';
+      track.style.transform='translateX('+(-s)+'px)';
+    }else{
+      enter=make(start-1); enter.classList.add('is-enter'); track.insertBefore(enter,track.firstChild);
+      s=step(); exit=track.children[3];
+      track.style.transition='none'; track.style.transform='translateX('+(-s)+'px)';
+      void track.offsetWidth;
+      track.style.transition=reduce?'none':'transform '+DUR+'ms cubic-bezier(.65,0,.35,1)';
+      track.style.transform='translateX(0)';
+    }
+    enter.classList.remove('is-enter'); exit.classList.add('is-exit');
+    setTimeout(function(){finish(exit,dir);},reduce?0:DUR+40);
+  }
+  document.getElementById('tPrev').addEventListener('click',function(){go(-1);});
+  document.getElementById('tNext').addEventListener('click',function(){go(1);});
+})();
+
+/* ---------- testimonials: swipe on touch screens (drives the same prev / next buttons) ---------- */
+(function(){
+  var vp=document.querySelector('.t-viewport'), prev=document.getElementById('tPrev'), next=document.getElementById('tNext');
+  if(!vp||!prev||!next) return;
+  var x0=0, y0=0, active=false;
+  vp.addEventListener('touchstart',function(e){var t=e.touches[0]; x0=t.clientX; y0=t.clientY; active=e.touches.length===1;},{passive:true});
+  vp.addEventListener('touchend',function(e){
+    if(!active) return; active=false;
+    var t=e.changedTouches[0], dx=t.clientX-x0, dy=t.clientY-y0;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5){(dx<0?next:prev).click();}
+  },{passive:true});
+})();
+
+/* ---------- gallery: page pins, tile c2 grows to fill the whole collage, then the page scrolls on ---------- */
+(function(){
+  var section=document.getElementById('gallery'), stick=document.getElementById('galleryStick');
+  var spacer=document.getElementById('gallerySpacer'), collage=document.getElementById('collage');
+  var tile=document.getElementById('tileC2'), grow=document.getElementById('c2Grow');
+  if(!section||!stick||!spacer||!collage||!tile||!grow) return;
+
+  var GROW_END=.82;                 /* grow finishes at 82% of the pinned scroll, the rest holds the full image */
+  var d={t:0,r:0,b:0,l:0}, topOff=0, raf=0;
+
+  function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}
+
+  function measure(){
+    /* if the stage is taller than the window (short screens), pin it by its bottom edge instead */
+    topOff=Math.min(0,window.innerHeight-stick.offsetHeight);
+    stick.style.top=topOff+'px';
+    var c=collage.getBoundingClientRect(), t=tile.getBoundingClientRect();
+    d.t=t.top-c.top; d.l=t.left-c.left; d.b=c.bottom-t.bottom; d.r=c.right-t.right;
+    update();
+  }
+
+  function update(){
+    raf=0;
+    var travel=spacer.offsetHeight||1;
+    var scrolled=topOff-section.getBoundingClientRect().top;       /* px scrolled while pinned */
+    var raw=Math.max(0,Math.min(1,scrolled/travel));
+    var p=ease(Math.min(1,raw/GROW_END));
+    grow.style.inset=(-d.t*p).toFixed(2)+'px '+(-d.r*p).toFixed(2)+'px '+(-d.b*p).toFixed(2)+'px '+(-d.l*p).toFixed(2)+'px';
+  }
+
+  function req(){if(!raf) raf=requestAnimationFrame(update);}
+  window.addEventListener('scroll',req,{passive:true});
+  window.addEventListener('resize',measure);
+  window.addEventListener('load',measure);
+  if(window.ResizeObserver) new ResizeObserver(measure).observe(collage);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(measure);
+  measure();
+})();
+
+/* ---------- scroll-driven icon effects: shears · hair dryer ---------- */
+/* Everything below moves only while the page is scrolling and eases to a stop when scrolling ends.
+   One shared scroll-speed value drives the two icons; each icon maps it to its own motion.
+   (The diamond is no longer scroll-driven: it sparkles on its own via CSS, see ".gem" above.) */
+(function(){
+  var shA=document.getElementById('shA'), shB=document.getElementById('shB');
+  var dryer=document.getElementById('dryer');
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  /* ---- tuning ---- */
+  var SH_MIN=-17, SH_MAX=22;   /* blade angle range (was -14 … 10): wider open / close */
+  var SH_PX=190;               /* scroll px per full open-close cycle (was ~345): more sensitive */
+  var SH_RATE=1.3;             /* soft cap, open-close cycles per second: keeps it calm */
+  var WIND_RATE=1.8;           /* wind: path-lengths per second at full scroll speed */
+
+  var wind=dryer?dryer.querySelector('.wind'):null;
+  var lines=dryer?[].slice.call(dryer.querySelectorAll('.w')):[];
+  var lineMul=[1,1.25,.85,1.1], linePh=[0,.37,.71,.2];
+  var shPhase=0;
+
+  function shears(dt,speed){
+    if(!shA||!shB) return;
+    var r=speed/SH_PX;                                            /* cycles per second, raw */
+    shPhase+=SH_RATE*Math.tanh(r/SH_RATE)*dt;                     /* soft-capped */
+    var cur=SH_MIN+(SH_MAX-SH_MIN)*(0.5+0.5*Math.sin(shPhase*6.2832));
+    shA.setAttribute('transform','rotate('+cur.toFixed(2)+' 24 24.3)');
+    shB.setAttribute('transform','rotate('+(-cur).toFixed(2)+' 24 24.3)');
+  }
+
+  function blow(dt,speed){
+    if(!wind) return;
+    var rate=WIND_RATE*Math.tanh(speed/600);
+    wind.style.opacity=Math.min(1,Math.tanh(speed/220)*1.1).toFixed(3);
+    for(var i=0;i<lines.length;i++){
+      linePh[i]=(linePh[i]+rate*lineMul[i]*dt)%1;
+      lines[i].setAttribute('stroke-dashoffset',(-linePh[i]*100).toFixed(2));
+    }
+    dryer.classList.toggle('on',speed>20);
+  }
+
+  var speed=0, lastY=window.pageYOffset, lastT=0, raf=0;
+  function frame(t){
+    var dt=Math.min(.05,Math.max(.008,(t-lastT)/1000)); lastT=t;
+    var y=window.pageYOffset, dy=Math.abs(y-lastY); lastY=y;
+    speed+=(Math.min(dy/dt,6000)-speed)*(1-Math.exp(-dt/.09));    /* smoothed scroll speed, px/s */
+    if(dy===0&&speed<8){                                          /* scrolling ended: settle everything */
+      speed=0; shears(0,0); blow(0,0); raf=0; return;
+    }
+    shears(dt,speed); blow(dt,speed);
+    raf=requestAnimationFrame(frame);
+  }
+  window.addEventListener('scroll',function(){if(!raf){lastT=performance.now()-16;raf=requestAnimationFrame(frame);}},{passive:true});
+  shears(0,0);
+})();
+</script>
+</body>
+</html>
