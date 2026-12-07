@@ -2,7 +2,7 @@
 
 A barbershop website concept built around a simple goal: make the quality of the shop clear, help visitors explore its services, and make the next step easy.
 
-[![VIEW LIVE WEBSITE](https://img.shields.io/badge/VIEW%20LIVE%20WEBSITE-171717?style=for-the-badge&logo=googlechrome&logoColor=white)](https://abolghorbani.github.io/barbershop/)
+[![VIEW LIVE WEBSITE](https://img.shields.io/badge/VIEW%20LIVE%20WEBSITE-171717?style=for-the-badge&logo=googlechrome&logoColor=white)](https://ghorbani01.github.io/barbershop/)
 
 ## Design Approach
 
